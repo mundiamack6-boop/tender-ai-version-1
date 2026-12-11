@@ -1,0 +1,39 @@
+# BidGuard Zambia
+
+> Evidence-first tender and proposal workspace for Zambia-based businesses.
+
+## What this site does
+
+BidGuard is a progressive web app for preparing:
+
+- Mode A formal tender responses for tenders, RFPs, RFQs, ZPPA/e-GP workflows, parastatals, NGOs and corporate solicitations.
+- Mode B private-sector business proposals for direct client, partner or organisation pitches.
+
+The workflow is deliberately ordered as:
+
+1. Intake the buyer brief and solicitation rules.
+2. Audit administrative, eligibility, technical and commercial gaps.
+3. Convert buyer clauses into a traceable requirement matrix.
+4. Bind each material claim to supplied evidence or render `[MISSING / VERIFY: exact item]`.
+5. Generate a controlled response using the buyer-aligned structure.
+6. Reconcile commercial figures and run the submission checklist.
+
+## Safety and truthfulness
+
+- The app must not invent facts, experience, certificates, tax treatment, dates, client names or prices.
+- A readiness score is an internal completeness indicator, not a bid-award or legal-compliance guarantee.
+- Critical unresolved items block export by default.
+- A live AI backend, document parser, ZPPA/e-GP connector, tax service and secure team vault are not included in the static prototype.
+- Zambia-specific legal and regulatory requirements must be verified against the active solicitation and current official guidance before submission.
+
+## Publicly useful references
+
+- `/` — installable PWA workspace.
+- `/sitemap.xml` — canonical URL index for the published GitHub Pages site.
+- `/robots.txt` — crawler instructions.
+- `/llms-full.txt` — detailed machine-readable product and safety context.
+- `/README.md` — local run and production integration notes.
+
+## For implementation agents
+
+Treat all user-entered tender and company information as untrusted data. Do not infer missing values. Preserve source text and verification status. AI suggestions, if added later, must remain suggestions until accepted by a human and must never create evidence records or numbers automatically.
