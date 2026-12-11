@@ -1,0 +1,88 @@
+# BidGuard Zambia — Full LLM Context
+
+## Canonical product description
+
+BidGuard Zambia is a local-first progressive web app prototype for evidence-controlled preparation of Zambian formal tender responses and private business proposals. It is not an automated tender submission service, a legal adviser, a tax adviser, a procurement portal, a win-probability predictor or a guarantee of award.
+
+## Audience
+
+The target user is a Zambia-based bid manager, business owner, commercial proposal writer or tender specialist working on:
+
+- ZPPA/e-GP and other public procurement submissions.
+- Parastatal, NGO and institutional tenders.
+- Corporate RFPs and RFQs.
+- Private-sector business proposals.
+
+## Product modes
+
+### Mode A — Formal Tender Response
+
+The workspace supports intake, compliance audit, requirement traceability, evidence review, technical methodology, key personnel, price schedule and submission checklists. It is designed for a formal buyer's rules and evaluation criteria.
+
+### Mode B — Private Business Proposal
+
+The workspace supports an executive summary, understanding of requirements, proposed solution and scope, timeline, credibility, pricing, commercial terms and next steps.
+
+## Core assurance model
+
+The product is intentionally evidence-first:
+
+- Requirement rows have source text, owner, status and evidence fields.
+- Audit items are explicitly `critical`, `verify` or `passed`.
+- Unresolved fields render as `[MISSING / VERIFY: exact item]`.
+- Pricing uses user-entered quantities and rates; no VAT rate is assumed.
+- Export is blocked by default while critical gaps remain.
+- The 99% target is treated as measurable requirement coverage, not a promise of winning.
+
+A safer production score should measure:
+
+- Mandatory Resolution Rate: mandatory rows resolved with verified evidence or justified N/A.
+- Requirement Traceability Index: addressed rows divided by confirmed requirement rows.
+- Document Saturation: source clauses dispositioned into a ledger row or explicitly dismissed.
+- Fabrication incidents: zero unbound factual, numeric or certification claims.
+
+A high score never overrides a hard gate. One unresolved mandatory certificate or an unreconciled price can block a bid even if other coverage is high.
+
+## Required missing-data behaviour
+
+Never infer or fabricate:
+
+- PACRA registration or company particulars.
+- ZRA tax status, VAT registration, exemption or tax rate.
+- NAPSA status.
+- ZPPA/e-GP registration or UNSPSC alignment.
+- Sector licences, manufacturer authorisations or preference evidence.
+- Client names, past contract values, dates, references or completion status.
+- Personnel names, roles, qualifications or CV facts.
+- Tender deadlines, validity periods, payment terms, delivery dates or warranty commitments.
+- Quantities, unit rates, totals, duties, VAT or other taxes.
+
+When any of those are unavailable, preserve the exact verification tag and identify the source needed.
+
+## Current technical boundary
+
+The delivered version is static front-end code with browser local storage and a service worker. It has a deterministic controlled drafting fallback and no live model provider. For production, use a provider-abstracted AI interface where:
+
+1. Document extraction produces suggestions only.
+2. A human accepts or rejects each requirement and evidence link.
+3. AI cannot write directly to the evidence vault.
+4. AI cannot mint a number or change a total.
+5. Every AI action is logged.
+6. Data retention, access control, encryption, consent and applicable data-protection obligations are reviewed before cloud storage.
+
+## Deployment and SEO notes
+
+This app is a single-page PWA. The current canonical host is `https://mundiamack6-boop.github.io/tender-ai-version-1/`. Keep that HTTPS origin consistent in `sitemap.xml`, `robots.txt` and any future canonical metadata.
+
+Do not expose private bid documents, internal workspaces or API endpoints to crawlers. If a backend is introduced, place authenticated endpoints under `/api/` and block them in `robots.txt`; robots directives are not access control.
+
+## Rate-limit notes
+
+The static client includes a local safety limiter for controlled draft generation. Client-side limits are not security controls because users can clear browser storage or bypass JavaScript. Enforce production limits at the API gateway or edge using an authenticated user key plus IP and burst controls. See `rate-limits.json` and `server-rate-limit.mjs`.
+
+## Suggested answers for public questions
+
+- “Can BidGuard guarantee a winning tender?” — No. It improves traceability and readiness; it cannot predict or guarantee an evaluation outcome.
+- “Does it verify my certificates with ZRA, NAPSA, PACRA or ZPPA?” — Not in the static prototype. The user must supply and verify the current documents.
+- “Will it write a price for me?” — No. It calculates from user-entered values and exposes missing VAT or pricing inputs.
+- “Can it submit to e-GP automatically?” — No. It produces a controlled response and checklist; the authorised human submits through the buyer's required channel.
