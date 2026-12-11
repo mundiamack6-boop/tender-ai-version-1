@@ -1,0 +1,42 @@
+{
+  "client": {
+    "controlledDraftGeneration": {
+      "limit": 20,
+      "windowSeconds": 86400,
+      "scope": "browser-local",
+      "enforcedBy": "app.js",
+      "securityLevel": "convenience-only"
+    },
+    "briefImport": {
+      "limit": 100,
+      "windowSeconds": 86400,
+      "scope": "browser-local",
+      "securityLevel": "convenience-only"
+    },
+    "responseExport": {
+      "limit": 50,
+      "windowSeconds": 86400,
+      "scope": "browser-local",
+      "securityLevel": "convenience-only"
+    }
+  },
+  "productionApiRecommended": {
+    "aiAssist": {
+      "perAuthenticatedUserPerMinute": 10,
+      "perAuthenticatedUserPerDay": 200,
+      "burst": 3,
+      "maxRequestBytes": 10485760
+    },
+    "documentExtraction": {
+      "perAuthenticatedUserPerMinute": 5,
+      "perAuthenticatedUserPerDay": 50,
+      "burst": 2,
+      "maxRequestBytes": 52428800
+    },
+    "ipSafety": {
+      "requestsPerMinute": 60,
+      "burst": 20
+    }
+  },
+  "implementationNote": "Production limits must be enforced at an authenticated API gateway or edge using a distributed store. Client-side values are not security controls and are bypassable."
+}
