@@ -1,0 +1,9 @@
+# Canonical GitHub Pages site: https://mundiamack6-boop.github.io/tender-ai-version-1/
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /_internal/
+
+Sitemap: https://mundiamack6-boop.github.io/tender-ai-version-1/sitemap.xml
